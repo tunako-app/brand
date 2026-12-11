@@ -5,6 +5,9 @@
   --encre: #0f1f2a;
   --ecume: #ebeff2;
   --lagune: oklch(0.640 0.130 230);
+  --algue: oklch(0.630 0.118 176);
+  --sable: oklch(0.655 0.144 68);
+  --anemone: oklch(0.640 0.160 338);
   --background: oklch(0.975 0.005 230);
   --card: oklch(0.995 0.003 230);
   --sunken: oklch(0.955 0.008 230);
@@ -35,6 +38,9 @@
   --encre: #ebeff2;
   --ecume: #ebeff2;
   --lagune: oklch(0.760 0.136 230);
+  --algue: oklch(0.760 0.120 176);
+  --sable: oklch(0.760 0.140 68);
+  --anemone: oklch(0.760 0.140 338);
   --background: oklch(0.175 0.014 230);
   --card: oklch(0.225 0.016 230);
   --sunken: oklch(0.200 0.014 230);
