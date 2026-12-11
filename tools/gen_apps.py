@@ -111,6 +111,11 @@ APPS = {
         ([R(-B, -30 - G, 60 + G, B)], False, (0, 0)),
         ([R(-B, -30 - G, -60 + G, 60 - G)], True, (-S, 0)),  # the photo on the badge
     ]),
+    "devices": ("anemone", "Devices", [
+        ([R(-B, 40 - G, -B, 50 - G)], False, (0, 0)),
+        ([R(-B, B, 50 + G, B)], False, (0, 0)),
+        ([R(40 + G, B, -B, 50 - G)], True, (0, -S)),  # a laptop and a phone; the phone checks in
+    ]),
 }
 
 
