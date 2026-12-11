@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en" data-theme="light"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tunako: Cover preview</title>
+<link rel="stylesheet" href="../tokens/tokens.css"><style>
+  body { margin: 0; }
+  .cover { position: relative; width: 960px; height: 288px; background: var(--background); overflow: hidden; }
+  .cover svg { position: absolute; inset: 0; }
+  .corail { fill: var(--corail); }
+  .encre { fill: var(--encre); }
+  .lagune { fill: var(--lagune); }
+  .tint { fill: var(--muted-foreground); }
+  .cut { fill: var(--background); }
+  .blk { rx: var(--radius-panel); }
+  .text { position: absolute; left: 48px; bottom: 40px; max-width: 440px; }
+  .name { margin: 0; font-family: var(--font-heading); font-weight: 500; font-size: 120px; line-height: .92; color: var(--foreground); letter-spacing: -0.01em; }
+  .tagline { margin: 16px 0 0; font-family: var(--font-sans); font-size: 14px; line-height: 20px; color: var(--muted-foreground); }
+</style></head><body>
+<div class="cover">
+  <svg viewBox="0 0 960 288" width="960" height="288" aria-hidden="true">
+    <!--
+      blocks: corail 216x216 (space-6 x 9), encre 168x96 (space-6 x 7, space-6 x 4), lagune 72x104 (space-12 + space-6, space-12 x 2 + space-2), tint (muted-foreground) 80x104; corners radius-panel.
+      arrangement: one tall corail slab with satellites to its right, the Invoicerr lagune as one small sibling block, all right of x = 480.
+      pattern: literal motif, the mark's two perpendicular faults at 19.3 degrees cut out of the corail slab in the ground colour (background), because the identity is the Invoicerr plane cut into the pieces of a suite.
+      steps and radii: cut width space-3 (12), gaps space-4 (16), top inset space-6 + space-3 (36); radius-panel.
+    -->
+    <defs><clipPath id="slab"><rect x="528" y="36" width="216" height="216" rx="10"/></clipPath></defs>
+    <rect class="corail blk" x="528" y="36" width="216" height="216" rx="10"/>
+    <g clip-path="url(#slab)" transform="rotate(19.3 636 144)">
+      <rect class="cut" x="630" y="-120" width="12" height="528"/>
+      <rect class="cut" x="372" y="138" width="528" height="12"/>
+    </g>
+    <rect class="encre blk" x="760" y="36" width="168" height="96" rx="10"/>
+    <rect class="lagune blk" x="760" y="148" width="72" height="104" rx="10"/>
+    <rect class="tint blk" x="848" y="148" width="80" height="104" rx="10"/>
+  </svg>
+  <div class="text">
+    <h1 class="name">Tunako</h1>
+    <p class="tagline">The business app suite, sister of Invoicerr.</p>
+  </div>
+</div>
+</body></html>
