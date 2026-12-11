@@ -78,6 +78,24 @@ APPS = {
         ([R(-B, 55 - G, -B, B)], False, (0, 0)),
         ([R(55 + G, B, -B, B)], True, (0, S)),  # the receipt prints down
     ]),
+    "crm": ("corail", "CRM", [
+        ([R(-B, -75 - G, -B, B)], False, (0, 0)),
+        ([R(-75 + G, -G, -B, B)], False, (0, 0)),
+        ([R(G, 75 - G, -B, B)], False, (0, 0)),
+        ([R(75 + G, B, -B, B)], True, (0, -S)),  # the last stage of the pipeline, the deal won, rises
+    ]),
+    "forms": ("sable", "Forms", [
+        ([R(-B, -40 - G, -B, -55 - G)], False, (0, 0)),
+        ([R(-40 + G, B, -B, -55 - G)], False, (0, 0)),
+        ([R(-B, -40 - G, -55 + G, 55 - G)], False, (0, 0)),
+        ([R(-B, -40 - G, 55 + G, B)], False, (0, 0)),
+        ([R(-40 + G, B, 55 + G, B)], False, (0, 0)),
+        ([R(-40 + G, B, -55 + G, 55 - G)], True, (S, 0)),  # labels and fields; the field being filled slides out
+    ]),
+    "sign": ("anemone", "Sign", [
+        ([R(-B, B, -B, 70 - G)], False, (0, 0)),
+        ([R(-B, B, 70 + G, B)], True, (S, 0)),  # the signature line under the document
+    ]),
     "people": ("anemone", "People", [
         ([R(-B, -55 - G, -B, B)], False, (0, 0)),
         ([R(55 + G, B, -B, B)], False, (0, 0)),
@@ -92,6 +110,11 @@ APPS = {
         ([R(-B, -30 - G, -B, -60 - G)], False, (0, 0)),
         ([R(-B, -30 - G, 60 + G, B)], False, (0, 0)),
         ([R(-B, -30 - G, -60 + G, 60 - G)], True, (-S, 0)),  # the photo on the badge
+    ]),
+    "devices": ("anemone", "Devices", [
+        ([R(-B, 40 - G, -B, 50 - G)], False, (0, 0)),
+        ([R(-B, B, 50 + G, B)], False, (0, 0)),
+        ([R(40 + G, B, -B, 50 - G)], True, (0, -S)),  # a laptop and a phone; the phone checks in
     ]),
 }
 

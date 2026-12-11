@@ -6,7 +6,7 @@ A few French words are proper names of this identity and stay as they are: **Ré
 
 ## What is in this repository
 
-- `logos/`: the nine Tunako logo SVGs and their usage notes ([logos/README.md](logos/README.md)), and the twelve app logo sets in `logos/apps/` (see [App marks](#app-marks)).
+- `logos/`: the nine Tunako logo SVGs and their usage notes ([logos/README.md](logos/README.md)), and the sixteen app logo sets in `logos/apps/` (see [App marks](#app-marks)).
 - `tokens/`: `tokens.json` (source of truth) and `tokens.css` (generated from it).
 - `fonts/`: IBM Plex Sans and Newsreader, self-hosted woff2 files, with their SIL OFL licence texts.
 - `previews/`: three standalone HTML pages (`cover.html`, `logo.html`, `button.html`) that open from disk.
@@ -51,8 +51,8 @@ Defined in [tokens/tokens.json](tokens/tokens.json), exposed as CSS custom prope
 | `ecume` | `#ebeff2` | `#ebeff2` | The mark on a fixed dark ground (video, photo, slide), whatever the theme. 16.4:1 on the dark ground. |
 | `lagune` | `oklch(0.640 0.130 230)` | `oklch(0.760 0.136 230)` | Invoicerr's azure. Only to designate Invoicerr inside Tunako (link to invoicing, Invoicerr app card). Never for a Tunako action. |
 | `algue` | `oklch(0.630 0.118 176)` | `oklch(0.760 0.120 176)` | The Create family (Docs, Notes, Drive): logo piece, card accent, icon tile. Never for body text. |
-| `sable` | `oklch(0.655 0.144 68)` | `oklch(0.760 0.140 68)` | The Organise family (Tasks, Home, Expenses): logo piece, card accent, icon tile. Never for body text. |
-| `anemone` | `oklch(0.640 0.160 338)` | `oklch(0.760 0.140 338)` | The Run family (People, Vault, ID): logo piece, card accent, icon tile. Never for body text. |
+| `sable` | `oklch(0.655 0.144 68)` | `oklch(0.760 0.140 68)` | The Organise family (Tasks, Forms, Home, Expenses): logo piece, card accent, icon tile. Never for body text. |
+| `anemone` | `oklch(0.640 0.160 338)` | `oklch(0.760 0.140 338)` | The Run family (People, Vault, ID, Devices, Sign): logo piece, card accent, icon tile. Never for body text. |
 | `background` | `oklch(0.975 0.005 230)` | `oklch(0.175 0.014 230)` | Page background. Neutrals shared with Invoicerr (hue 230). |
 | `card` | `oklch(0.995 0.003 230)` | `oklch(0.225 0.016 230)` | Panels, cards, dialogs. |
 | `sunken` | `oklch(0.955 0.008 230)` | `oklch(0.200 0.014 230)` | Wells and hovered row. |
@@ -98,14 +98,14 @@ Defined in [tokens/tokens.json](tokens/tokens.json), exposed as CSS custom prope
 
 ## App marks
 
-Each of the twelve apps has its own mark, cut from the same plane as the Tunako mark: the rounded square, cut only along the two Tunako faults (19.3 degrees off the axes), pieces 24 units apart. The piece that says what the app does takes the app's family colour and slides 28 units along a fault, as the coral piece does in the Tunako mark. Everything else is ink (`#0f1f2a`), or foam (`#ebeff2`) on a dark ground.
+Each of the sixteen apps has its own mark, cut from the same plane as the Tunako mark: the rounded square, cut only along the two Tunako faults (19.3 degrees off the axes), pieces 24 units apart. The piece that says what the app does takes the app's family colour and slides 28 units along a fault, as the coral piece does in the Tunako mark. Everything else is ink (`#0f1f2a`), or foam (`#ebeff2`) on a dark ground.
 
 | Family | Colour | Apps |
 | --- | --- | --- |
-| Talk | `corail` `#e26943` | Chat (two messages, the other person's slides aside), Mail (the envelope flap lifts), AI (the spark at the centre of a pinwheel) |
+| Talk | `corail` `#e26943` | Chat (two messages, the other person's slides aside), Mail (the envelope flap lifts), CRM (the last stage of the pipeline, the deal won, rises), AI (the spark at the centre of a pinwheel) |
 | Create | `algue` `#00a086` | Docs (the bookmark ribbon rises), Notes (the sticky note peels off its corner), Drive (the drawer pulls out) |
-| Organise | `sable` `#c97d00` | Tasks (the first box, ticked, steps out), Home (the launcher's first tile lifts), Expenses (the receipt prints down) |
-| Run | `anemone` `#c861ad` | People (one person steps forward), Vault (the door inside the frame), ID (the photo on the badge) |
+| Organise | `sable` `#c97d00` | Tasks (the first box, ticked, steps out), Forms (labels and fields; the field being filled slides out), Home (the launcher's first tile lifts), Expenses (the receipt prints down) |
+| Run | `anemone` `#c861ad` | People (one person steps forward), Vault (the door inside the frame), ID (the photo on the badge), Devices (a laptop and a phone; the phone checks in), Sign (the signature line under the document) |
 
 Files, in `logos/apps/`, six per app: `<app>-mark.svg` (two tones, light ground), `<app>-mark-dark.svg` (dark ground), `<app>-mark-ink.svg` (one ink), `<app>-icon.svg` (family-colour tile, ink mark), `<app>-full.svg` and `<app>-full-dark.svg` (the mark with "Tunako" in IBM Plex Sans Bold and the app name in Regular). An app is named "Tunako <App>" in full and "<App>" inside its own interface. `tools/gen_apps.py` regenerates all of them; never edit the SVGs by hand.
 

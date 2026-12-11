@@ -10,4 +10,4 @@ Tunako's logos, as SVG. None inherits the text colour (they are shown in `<img>`
 - `tunako-icon.svg`: `corail` tile `#e26943`, sign in ink `#0f1f2a`. App icon, favicon, organisation avatar.
 - `tunako-wordmark.svg`: the name alone in ink `#0f1f2a`, IBM Plex Sans Bold converted to outlines.
 
-The twelve app logo sets are in `apps/`; see the "App marks" section of the main README.
+The sixteen app logo sets are in `apps/`; see the "App marks" section of the main README.
