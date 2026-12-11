@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en" data-theme="light"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tunako: Logo preview</title>
+<link rel="stylesheet" href="../tokens/tokens.css"><style>
+  /* The two grounds are fixed on purpose: a logo version is chosen for its ground, not for the theme. */
+  body { margin: 0; font-family: var(--font-sans); }
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-4); padding: var(--space-4); background: var(--background); }
+  .tile { border-radius: var(--radius-panel); padding: var(--space-6); display: flex; align-items: center; gap: var(--space-6); min-height: 112px; }
+  .light { background: #fbfeff; box-shadow: 0 0 0 1px oklch(0.890 0.010 230); }
+  .dark { background: #0a1215; }
+  .full { height: 44px; }
+  .mark { height: 40px; }
+  .icon { height: 56px; }
+  .tiny { height: 16px; }
+</style></head><body>
+<div class="row">
+  <div class="tile light">
+    <img class="full" src="../logos/tunako-full.svg" alt="Tunako">
+    <img class="mark" src="../logos/tunako-mark.svg" alt="">
+    <img class="tiny" src="../logos/tunako-mark.svg" alt="">
+  </div>
+  <div class="tile dark">
+    <img class="full" src="../logos/tunako-full-dark.svg" alt="Tunako">
+    <img class="mark" src="../logos/tunako-mark-dark.svg" alt="">
+    <img class="icon" src="../logos/tunako-icon.svg" alt="">
+  </div>
+</div>
+</body></html>
