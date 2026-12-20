@@ -9,9 +9,9 @@ A few French words are proper names of this identity and stay as they are: **Ré
 - `logos/`: the nine Tunako logo SVGs and their usage notes ([logos/README.md](logos/README.md)), and the sixteen app logo sets in `logos/apps/` (see [App marks](#app-marks)).
 - `tokens/`: `tokens.json` (source of truth) and `tokens.css` (generated from it).
 - `fonts/`: IBM Plex Sans and Newsreader, self-hosted woff2 files, with their SIL OFL licence texts.
-- `previews/`: three standalone HTML pages (`cover.html`, `logo.html`, `button.html`) that open from disk.
+- `previews/`: standalone HTML pages (`cover.html`, `logo.html`, `button.html`, `app-icons.html`) that open from disk.
 - `docs/`: [name-defence.md](docs/name-defence.md) (international defence of the name) and [components.md](docs/components.md) (Logo and Button guidelines).
-- `tools/`: `build_tokens_css.py` (regenerates `tokens/tokens.css`), `gen_logos.py` (regenerates the Tunako logos) and `gen_apps.py` (regenerates the app logos).
+- `tools/`: `build_tokens_css.py` (regenerates `tokens/tokens.css`), `gen_logos.py` (regenerates the Tunako logos) `gen_apps.py` (regenerates the app logos), `check_centering.py` (centring check) and `build_icons_preview.py` (the before and after page).
 
 ## Brand architecture
 
@@ -98,16 +98,23 @@ Defined in [tokens/tokens.json](tokens/tokens.json), exposed as CSS custom prope
 
 ## App marks
 
-Each of the sixteen apps has its own mark, cut from the same plane as the Tunako mark: the rounded square, cut only along the two Tunako faults (19.3 degrees off the axes), pieces 24 units apart. The piece that says what the app does takes the app's family colour and slides 28 units along a fault, as the coral piece does in the Tunako mark. Everything else is ink (`#0f1f2a`), or foam (`#ebeff2`) on a dark ground.
+Each of the sixteen apps has one pictogram that says what the app does, readable at 16 px by someone who has never seen Tunako. They replace the earlier cut-plane marks: clarity wins over the old rule "cut along the 19.3 degree faults". The fault survives only as the tilt of the Sign pen.
 
-| Family | Colour | Apps |
+The rules, shared by all sixteen (`tools/gen_apps.py` carries them as comments):
+
+- Construction: solid shapes, or outlines with ONE stroke width (32 units on the 512 tile, round caps and joins). No feature thinner than 24 units, corners rounded at 24 (details 16). Coordinates sit on a 8 unit grid, main edges on 16, so 16 and 32 px stay crisp.
+- Safe area: the glyph is at most 304 units (59 % of the tile) on its larger side, and is centred by its bounding box. `tools/check_centering.py` renders every icon and fails when the box centre is more than 1 % of the tile off on either axis, or when the larger side leaves 50 to 61 % of the tile. There is no optical exception today; if one is added it gets its own documented correction.
+- Colour: the tile is the family colour with the glyph in ink (`#0f1f2a`). The mark files use ink plus one accent part in the family colour (the part that carries the meaning); the dark variant uses foam (`#ebeff2`).
+- Gaps between overlapping parts are real gaps (SVG masks), so the marks work on any ground.
+
+| Family | Colour | App: pictogram, why it is not confused with its neighbours |
 | --- | --- | --- |
-| Talk | `corail` `#e26943` | Chat (two messages, the other person's slides aside), Mail (the envelope flap lifts), CRM (the last stage of the pipeline, the deal won, rises), AI (the spark at the centre of a pinwheel) |
-| Create | `algue` `#00a086` | Docs (the bookmark ribbon rises), Notes (the sticky note peels off its corner), Drive (the drawer pulls out) |
-| Organise | `sable` `#c97d00` | Tasks (the first box, ticked, steps out), Forms (labels and fields; the field being filled slides out), Home (the launcher's first tile lifts), Expenses (the receipt prints down) |
-| Run | `anemone` `#c861ad` | People (one person steps forward), Vault (the door inside the frame), ID (the photo on the badge), Devices (a laptop and a phone; the phone checks in), Sign (the signature line under the document) |
+| Talk | `corail` `#e26943` | Chat: two solid speech bubbles of equal weight, set diagonally and point-symmetric so the pair looks centred (the only bubbles). Mail: envelope with the flap in accent (the only wide landscape outline with a V). CRM: one bust beside three rising bars in accent on a shared baseline: a client and the deal growing (one head, unlike People's two; no card, unlike ID). AI: two four-point sparks (the only pointed shapes, not a bubble like Chat). |
+| Create | `algue` `#00a086` | Docs: outlined page, folded corner in accent, two text lines (outline and upright). Notes: solid sticky note with a pencil in accent (solid and written on, unlike Docs). Drive: folder with an upload arrow on the front flap, flap in accent (storage you send files to; not a page, so not Docs or Notes). |
+| Organise | `sable` `#c97d00` | Tasks: a short checklist, three small boxes with a line each, the first ticked in accent with a fine tick (no page outline, light weight). Forms: a questionnaire sheet, a title line and two radio options, the selected one in accent (a plain sheet with no folded corner and no text lines, unlike Docs; round radios, unlike Tasks' squares). Home: house, roof in accent. Expenses: one solid receipt with text lines and a torn zigzag bottom, the tear in accent (no seam). |
+| Run | `anemone` `#c861ad` | People: two busts, the one behind in accent (two heads, unlike ID's one). Vault: padlock, shackle in accent. ID: landscape card with a portrait and two lines in accent (a card, unlike People's bare busts and Vault's lock). Devices: laptop and a large phone, phone in accent. Sign: a handwritten signature stroke on a line with the pen nib finishing it, pen in accent, tilted at the 19.3 degree fault. |
 
-Files, in `logos/apps/`, six per app: `<app>-mark.svg` (two tones, light ground), `<app>-mark-dark.svg` (dark ground), `<app>-mark-ink.svg` (one ink), `<app>-icon.svg` (family-colour tile, ink mark), `<app>-full.svg` and `<app>-full-dark.svg` (the mark with "Tunako" in IBM Plex Sans Bold and the app name in Regular). An app is named "Tunako <App>" in full and "<App>" inside its own interface. `tools/gen_apps.py` regenerates all of them; never edit the SVGs by hand.
+Files, in `logos/apps/`, six per app: `<app>-mark.svg` (two tones, light ground), `<app>-mark-dark.svg` (dark ground), `<app>-mark-ink.svg` (one ink), `<app>-icon.svg` (family-colour tile, ink glyph), `<app>-full.svg` and `<app>-full-dark.svg` (the mark with "Tunako" in IBM Plex Sans Bold and the app name in Regular). An app is named "Tunako <App>" in full and "<App>" inside its own interface. `tools/gen_apps.py` regenerates all of them; never edit the SVGs by hand. `tools/check_centering.py` checks the centring; `tools/build_icons_preview.py` builds `previews/app-icons.html` (before and after, 16 to 96 px, light and dark).
 
 ## Iconography
 
